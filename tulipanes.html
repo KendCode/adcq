@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ramo de tulipanes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dusk-1:#2c2140;
+    --dusk-2:#4a3b6b;
+    --dusk-3:#7a5a8c;
+    --cream:#f6ecdd;
+    --vase:#e8dcc6;
+    --vase-shade:#cfc0a2;
+    --leaf-1:#3f7d3f;
+    --leaf-2:#2f6b2f;
+    --leaf-3:#4a8a4a;
+    --gold:#e0c68a;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    height:100%;
+    overflow:hidden;
+    background:radial-gradient(ellipse at 50% 20%, var(--dusk-3), var(--dusk-2) 45%, var(--dusk-1) 100%);
+    font-family:'Jost',sans-serif;
+  }
+  .stage{
+    position:relative;
+    width:100%;
+    height:100vh;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+  }
+  .stars{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+  }
+  .star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:var(--cream);
+    border-radius:50%;
+    opacity:.5;
+    animation:twinkle 3.5s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:.15;}
+    50%{opacity:.85;}
+  }
+  .glow{
+    position:absolute;
+    bottom:-10%;
+    width:520px;
+    height:520px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(246,236,221,0.18), rgba(246,236,221,0) 65%);
+    filter:blur(2px);
+  }
+  .caption{
+    position:absolute;
+    top:6%;
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+    color:var(--cream);
+    font-family:'Cormorant Garamond', serif;
+    letter-spacing:.06em;
+  }
+  .caption .line1{
+    font-size:clamp(22px, 4vw, 34px);
+    font-style:italic;
+    font-weight:400;
+    opacity:.92;
+  }
+  .caption .line2{
+    margin-top:6px;
+    font-size:13px;
+    letter-spacing:.35em;
+    text-transform:uppercase;
+    color:var(--dusk-3);
+    filter:brightness(1.6);
+    font-family:'Jost',sans-serif;
+  }
+  svg{
+    display:block;
+    width:min(90vw, 620px);
+    height:auto;
+    position:relative;
+    z-index:2;
+    filter:drop-shadow(0 30px 40px rgba(0,0,0,0.35));
+  }
+  .tulip{
+    transform-origin:bottom center;
+    animation:sway 5.5s ease-in-out infinite;
+  }
+  .tulip.t2{ animation-delay:.4s; animation-duration:6s;}
+  .tulip.t3{ animation-delay:.1s; animation-duration:5.2s;}
+  .tulip.t4{ animation-delay:.6s; animation-duration:6.4s;}
+  .tulip.t5{ animation-delay:.3s; animation-duration:5.8s;}
+  @keyframes sway{
+    0%,100%{ transform:rotate(-1.6deg); }
+    50%{ transform:rotate(1.6deg); }
+  }
+  .petal-fall{
+    position:absolute;
+    top:-5%;
+    width:10px;
+    height:10px;
+    border-radius:50% 0 50% 50%;
+    opacity:0;
+    animation:fall linear infinite;
+  }
+  @keyframes fall{
+    0%{ opacity:0; transform:translateY(0) rotate(0deg); }
+    8%{ opacity:.85; }
+    90%{ opacity:.7; }
+    100%{ opacity:0; transform:translateY(100vh) rotate(340deg); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .tulip, .star, .petal-fall{ animation:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="stars" id="stars"></div>
+  <div class="glow"></div>
+  <div id="petals"></div>
+
+  <div class="caption">
+    <div class="line1">Un ramo, para ti</div>
+    <div class="line2">Cinco tulipanes &middot; una sola tarde de sol</div>
+  </div>
+
+  <svg viewBox="0 0 680 640" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="360" cy="600" rx="150" ry="18" fill="#000" opacity="0.28"/>
+
+    <path d="M300 380 Q290 460 305 545" stroke="var(--leaf-1)" stroke-width="6" fill="none" stroke-linecap="round" class="tulip t1"/>
+    <path d="M340 370 Q345 470 340 545" stroke="var(--leaf-2)" stroke-width="6" fill="none" stroke-linecap="round" class="tulip t2"/>
+    <path d="M380 375 Q395 465 375 545" stroke="var(--leaf-1)" stroke-width="6" fill="none" stroke-linecap="round" class="tulip t3"/>
+    <path d="M420 370 Q430 460 415 545" stroke="var(--leaf-2)" stroke-width="6" fill="none" stroke-linecap="round" class="tulip t4"/>
+    <path d="M360 380 Q365 470 358 545" stroke="var(--leaf-3)" stroke-width="6" fill="none" stroke-linecap="round" class="tulip t5"/>
+
+    <path d="M300 420 Q260 440 250 490" stroke="var(--leaf-1)" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M420 415 Q460 435 470 485" stroke="var(--leaf-2)" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M340 440 Q320 470 310 510" stroke="var(--leaf-1)" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M380 440 Q400 470 410 510" stroke="var(--leaf-3)" stroke-width="7" fill="none" stroke-linecap="round"/>
+
+    <g class="tulip t1">
+      <path d="M275 400 Q265 350 285 320 Q300 340 300 375 Q295 400 275 400Z" fill="#e0457b"/>
+      <path d="M300 375 Q300 340 285 320 Q310 325 315 360 Q312 385 300 375Z" fill="#c93868"/>
+      <path d="M275 400 Q260 380 262 355 Q270 335 285 320 Q265 350 275 400Z" fill="#f06090"/>
+    </g>
+
+    <g class="tulip t2">
+      <path d="M325 385 Q315 335 335 305 Q350 325 350 360 Q345 385 325 385Z" fill="#f2a531"/>
+      <path d="M350 360 Q350 325 335 305 Q360 310 365 345 Q362 370 350 360Z" fill="#d98a1a"/>
+      <path d="M325 385 Q310 365 312 340 Q320 320 335 305 Q315 335 325 385Z" fill="#f7bc5c"/>
+    </g>
+
+    <g class="tulip t3">
+      <path d="M360 370 Q350 315 372 282 Q390 305 388 342 Q382 370 360 370Z" fill="#e0335a"/>
+      <path d="M388 342 Q388 305 372 282 Q398 288 402 325 Q398 352 388 342Z" fill="#c22348"/>
+      <path d="M360 370 Q344 348 347 320 Q356 298 372 282 Q350 315 360 370Z" fill="#f05a7f"/>
+    </g>
+
+    <g class="tulip t4">
+      <path d="M400 385 Q390 335 410 305 Q425 325 425 360 Q420 385 400 385Z" fill="#8f4fc9"/>
+      <path d="M425 360 Q425 325 410 305 Q435 310 440 345 Q437 370 425 360Z" fill="#7538ab"/>
+      <path d="M400 385 Q385 365 387 340 Q395 320 410 305 Q390 335 400 385Z" fill="#a874d9"/>
+    </g>
+
+    <g class="tulip t5">
+      <path d="M440 400 Q430 350 450 320 Q465 340 465 375 Q460 400 440 400Z" fill="#f2e14a"/>
+      <path d="M465 375 Q465 340 450 320 Q475 325 480 360 Q477 385 465 375Z" fill="#d9c72e"/>
+      <path d="M440 400 Q425 380 427 355 Q435 335 450 320 Q430 350 440 400Z" fill="#f7ee7d"/>
+    </g>
+
+    <path d="M255 470 Q360 500 465 465 L475 495 Q360 535 245 500Z" fill="#c9a15c"/>
+    <path d="M250 483 Q360 515 470 480" stroke="#8a6a35" stroke-width="3" fill="none"/>
+
+    <path d="M260 500 L245 600 Q360 625 475 600 L460 500 Q360 520 260 500Z" fill="var(--vase)"/>
+    <path d="M260 500 L250 580 Q360 600 470 580 L460 500 Q360 520 260 500Z" fill="var(--vase-shade)" opacity="0.55"/>
+    <ellipse cx="360" cy="500" rx="108" ry="14" fill="var(--gold)" opacity="0.9"/>
+    <ellipse cx="360" cy="500" rx="108" ry="14" fill="none" stroke="#a5875a" stroke-width="1.5"/>
+  </svg>
+</div>
+
+<script>
+  // Estrellas de fondo
+  const starsBox = document.getElementById('stars');
+  const starCount = 60;
+  for(let i=0;i<starCount;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random()*100 + '%';
+    s.style.top = Math.random()*55 + '%';
+    s.style.animationDelay = (Math.random()*3.5) + 's';
+    starsBox.appendChild(s);
+  }
+
+  // Petalos cayendo suavemente
+  const petalsBox = document.getElementById('petals');
+  const petalColors = ['#e0457b','#f2a531','#e0335a','#8f4fc9','#f2e14a'];
+  const petalCount = 14;
+  for(let i=0;i<petalCount;i++){
+    const p = document.createElement('div');
+    p.className = 'petal-fall';
+    p.style.left = (10 + Math.random()*80) + '%';
+    p.style.background = petalColors[i % petalColors.length];
+    p.style.animationDuration = (9 + Math.random()*8) + 's';
+    p.style.animationDelay = (Math.random()*12) + 's';
+    p.style.width = p.style.height = (6 + Math.random()*6) + 'px';
+    petalsBox.appendChild(p);
+  }
+</script>
+
+</body>
+</html>

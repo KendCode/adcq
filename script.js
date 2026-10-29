@@ -114,7 +114,7 @@ botonSi.addEventListener("click", () => {
 
 botonContinuar.addEventListener("click", cerrarModal);
 
-const NOMBRE = "Diana";
+const NOMBRE = "...";
 
 function cerrarModal() {
   modal.classList.remove("mostrar");
@@ -168,7 +168,7 @@ function mostrarPantallaFinal() {
       </div>
 
       <div class="mensaje">
-        <h1>🌷 Para ti, ${NOMBRE} 🌷</h1>
+        <h1>🌷 Para ti, ${NOMRE} 🌷</h1>
 
         <p>
           Si estás leyendo esto, quiero que sepas que este pequeño detalle

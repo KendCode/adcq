@@ -168,7 +168,7 @@ function mostrarPantallaFinal() {
       </div>
 
       <div class="mensaje">
-        <h1>🌷 Para ti, ${NOMRE} 🌷</h1>
+        <h1>🌷 Para ti, ${NOMBRE} 🌷</h1>
 
         <p>
           Si estás leyendo esto, quiero que sepas que este pequeño detalle
